@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ivan Medeši, writer</title>
+<title>Ivan Medesi, writer</title>
 <meta name="claude:search" content="A writer's personal website: books with covers and bookshop links, translations, a short biography, news, articles and a way for readers to support the author. Styled as a black-and-white punk DIY fanzine: photocopy grain, ransom-note cut-out letters, typewriter text, taped scraps, torn edges and red marker scrawls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Permanent+Marker&family=Archivo+Black&family=Rubik+Mono+One&family=Abril+Fatface&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 @media(max-width:720px){header .w{padding-block:6px}nav{width:100%}}
 </style>
 <header><div class="w">
-  <a class="logo" href="#">Ivan Medeši</a>
+  <a class="logo" href="#">Ivan Medesi</a>
   <nav><a href="#books">Books</a><a href="#about">About</a><a href="#news">News</a><a href="#articles">Articles</a><a href="#support">Support</a></nav>
 </div></header>
 
@@ -65,8 +65,7 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 </style>
 <section class="hero"><div class="w">
   <div>
-    <span class="issue">Rusyn literary zine · issue no. 1 · free</span>
-    <h1 class="ransom" id="ransom" aria-label="Ivan Medeši"></h1>
+    <h1 class="ransom" id="ransom" aria-label="Ivan Medesi"></h1>
     <p>Writer from Ruski Krstur, Serbia.<br>Novels, stories and poems about small places where big lives happen around the table.<br><span class="hl" style="font-size:1.2em">Light at the end of the digestive tract.</span><br>Printed cheap, read loud.</p>
     <a class="btn" href="#books">The books</a><a class="btn o" href="#support">Chip in</a>
   </div>
@@ -110,7 +109,8 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 .p4{background:var(--red)}
 .p5{background:repeating-radial-gradient(circle at 30% 30%,var(--ink) 0 3px,transparent 3px 10px)}
 .meta{color:var(--mut);font-size:15px;margin:2px 0 10px}
-.prize{display:inline-block;font-family:"Permanent Marker",cursive;color:var(--red);font-size:18px;transform:rotate(-3deg);margin-bottom:8px}
+.prize{text-decoration:none;display:inline-block;font-family:"Permanent Marker",cursive;color:var(--red);font-size:18px;transform:rotate(-3deg);margin-bottom:8px}
+a.prize:hover{text-decoration:underline}
 .book p{margin:0 0 14px;font-size:15.5px}
 .tr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px}
 .tr span{text-decoration:underline wavy var(--red);margin-right:2px}
@@ -123,13 +123,19 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 .direct a{font-family:"Archivo Black",sans-serif;text-decoration-color:var(--red);text-decoration-thickness:3px;overflow-wrap:anywhere}
 .shops a.me{background:var(--ink);color:var(--pap);text-decoration:none;padding:0 10px}
 .shops a.me:hover{background:var(--red);color:#fff}
+.also{margin-top:72px}
+.ah{font-family:"Rubik Mono One",sans-serif;font-size:clamp(20px,3vw,28px);margin-bottom:36px}
+.ah .hl{font-family:"Permanent Marker",cursive;font-size:18px;margin-left:8px}
+.ak{display:inline-block;font-family:"Permanent Marker",cursive;color:var(--red);font-size:16px;margin-bottom:6px}
 @media(max-width:440px){.book{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="books"><div class="w">
   <div class="sh"><h2>Books</h2><span class="hl">← go buy one!</span></div>
-  <p class="direct scrap">Want a copy straight from the author, signed if you like? Write to me: <a href="mailto:imedjesi@gmail.com?subject=Buying%20a%20book">imedjesi@gmail.com</a></p>
   <div class="books" id="booklist"></div>
-  <p class="note" style="margin-top:32px">Covers are temporary photocopy patterns; bookshop links are placeholders.</p>
+  <div class="also">
+    <h3 class="ah">Also in <span class="hl">anthologies, studies &amp; shared books</span></h3>
+    <div class="books" id="alsolist"></div>
+  </div>
 </div></section>
 
 <style>
@@ -144,6 +150,7 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 .mug::before{content:"";position:absolute;top:-14px;left:30%;width:110px;height:28px;background:var(--tape);transform:rotate(4deg)}
 .typed{background:var(--pap);color:var(--ink);padding:clamp(22px,3vw,34px);transform:rotate(.6deg)}
 .typed p{margin:0 0 16px;max-width:64ch}
+.typed a.ml{text-decoration:none}.typed a.ml:hover mark{box-shadow:inset 0 -1.2em 0 rgba(227,18,44,.35)}
 .typed mark{background:none;color:inherit;box-shadow:inset 0 -.5em 0 rgba(227,18,44,.35)}
 .facts{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
 .facts div{border:2px solid var(--ink);padding:8px 14px;transform:rotate(-1deg)}
@@ -159,10 +166,10 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
   <div>
     <figure class="mug" style="margin:0" id="mug"></figure>
     <div class="typed">
-      <p>Ivan Medeši lives in Ruski Krstur, in Serbia's Vojvodina region. He studied pedagogy in Novi Sad. He writes prose and poetry, and as a co-author of the poetry collection <em>Trilogija</em> he received the A. Duchnovič Prize for Rusyn literature.</p>
-      <p>In Rusyn he has published the story collection <em>Хтошка од мнє двох нєнормални</em> (2007) and the novel <em>Шпацири по сподку дунца</em> (2011). In Slovakia he published the collection <em>Kvaśna kňižka</em> (2010) and the book of longer stories <em>Jedenie</em> (2018), which <mark>won the 2019 Anasoft litera</mark>, Slovakia's most prestigious prize for prose. <em>Jedenie</em> has since been translated into Hungarian, Polish, Czech and Russian. His book <em>Vilkovia</em> came out in Slovakia in 2021, and the poetry collection <em>Tajný priateľ</em> followed in October 2026. Next up is <em>Парализованя</em>, a collection of four stories in Rusyn, coming soon from Ruske slovo.</p>
+      <p>Ivan Medesi lives in Ruski Krstur, in Serbia's Vojvodina region. He studied pedagogy in Novi Sad. He writes prose and poetry.</p>
+      <p>In Rusyn he has published the story collection <em>Хтошка од мнє двох нєнормални</em> (2007) and the novel <em>Шпацири по сподку дунца</em> (2011). In Slovakia he published the collection <em>Kvaśna kňižka</em> (2010) and the book of longer stories <em>Jedenie</em> (2018), which <a class="ml" href="https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/" target="_blank" rel="noopener"><mark>won the 2019 Anasoft litera</mark></a>, Slovakia's most prestigious prize for prose. <em>Jedenie</em> has since been translated into Hungarian, Polish, Czech and Russian. His book <em>Vilkovia</em> came out in Slovakia in 2021 and made the final five for the 2022 Anasoft litera. The poetry collection <em>Tajný priateľ</em> followed in October 2026. Next up is <em>Парализованя</em>, a collection of four stories in Rusyn, coming soon from Ruske slovo.</p>
       <div class="facts">
-        <div><strong>2019</strong><span>Anasoft litera</span></div>
+        <div><strong>2019</strong><span>Anasoft litera laureate</span></div>
         <div><strong>A. Duchnovič</strong><span>Prize for Rusyn literature</span></div>
         <div><strong>4 languages</strong><span><em>Jedenie</em> translated</span></div>
       </div>
@@ -179,7 +186,7 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 .news p{margin:0;font-size:15.5px}
 </style>
 <section id="news"><div class="w">
-  <div class="sh"><h2>News</h2><span class="hl">hot off the copier xxx</span></div>
+  <div class="sh"><h2>News</h2><span class="hl">hot off the copier</span></div>
   <div class="news" id="newslist"></div>
 </div></section>
 
@@ -203,22 +210,46 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
 @media(max-width:640px){.ar{grid-template-columns:minmax(0,1fr)}.ar a,.ar .np{justify-self:start}}
 </style>
 <section class="arts" id="articles"><div class="w">
-  <div class="sh"><h2>Articles</h2><span class="hl">reviews, interviews &amp; radio on <em>Jedenie</em></span></div>
+  <div class="sh"><h2>Articles</h2><span class="hl">reviews, interviews &amp; radio on <em>Jedenie</em> and <em>Vilkovia</em></span></div>
   <div class="flt" id="flt" role="group" aria-label="Filter articles"></div>
   <div id="artlist"></div>
-  <p class="note" style="margin-top:20px">Titles in the original Slovak or Czech. List from <a href="https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/jedenie" target="_blank" rel="noopener">anasoftlitera.sk</a>. Pieces marked “in print” have no online version.</p>
+  <p class="note" style="margin-top:20px">Titles in the original language. Lists from anasoftlitera.sk (<a href="https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/jedenie" target="_blank" rel="noopener">Jedenie</a>, <a href="https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/vilkovia" target="_blank" rel="noopener">Vilkovia</a>). Pieces marked “in print” have no online version.</p>
 </div></section>
 
 <style>
 .sup .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}
 .sup p{font-size:19px;max-width:32em;margin:0}
+.pay{display:grid;gap:28px}
+.pc{padding:26px 22px 22px}
+.pc.rs{transform:rotate(.5deg)}
+.wb:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.pc h3{font-size:22px;margin-bottom:4px}.sup .pc h3 .hl{display:inline;font-size:18px;margin:0 0 0 4px;transform:none}
+.pc p{font-size:15.5px;margin:0 0 14px}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.qr{width:190px;aspect-ratio:270/258;background:#fff;padding:0;border:2px solid var(--ink);display:grid;place-items:center;position:relative}
+.qr svg,.qr img{width:100%;height:100%;display:block;image-rendering:pixelated;object-fit:contain}
+.qr.ph{background:repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)}
+.qr.ph b{font-family:"Permanent Marker",cursive;color:var(--red);font-size:20px;transform:rotate(-10deg);text-align:center;line-height:1.1}
+.qrn{flex:1 1 140px;font-size:14px!important;margin:0!important}
+#eqr{aspect-ratio:9/10;width:200px}
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qtabs button{font:14px "Archivo Black",sans-serif;background:transparent;color:var(--ink);border:2px solid var(--ink);padding:8px 12px;min-height:44px;cursor:pointer}
+.qtabs button[aria-selected=true]{background:var(--ink);color:var(--pap)}
+.qtabs button:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.iban{display:grid;gap:8px;font-size:15px}
+.iban div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.iban span{min-width:8em;color:var(--mut)}
+.iban b{font-family:"Archivo Black",sans-serif;overflow-wrap:anywhere}
+.iban button{font:13px "Archivo Black",sans-serif;background:var(--red);color:#fff;border:0;padding:6px 12px;min-height:36px;cursor:pointer}
+.iban button:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.small{font-size:13px!important;color:var(--mut);margin:8px 0 0!important}
 .ways{display:grid;gap:18px}
-.ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;text-decoration:none;font-family:"Archivo Black",sans-serif;min-height:48px;border:3px solid var(--ink);background:var(--pap)}
-.ways a:nth-child(1){background:var(--ink);color:var(--bg);transform:rotate(-1deg)}
-.ways a:nth-child(2){transform:rotate(.8deg)}
-.ways a:nth-child(3){transform:rotate(-.5deg);border-style:dashed}
-.ways a span{font-family:"Special Elite",monospace;font-size:15px}
-.ways a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.wb{font:inherit;color:inherit;text-align:start;cursor:pointer;width:100%}
+.ways>a,.wb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;text-decoration:none;font-family:"Archivo Black",sans-serif;min-height:48px;border:3px solid var(--ink);background:var(--pap)}
+#rsb{background:var(--ink);color:var(--bg);transform:rotate(-1deg)}
+#eub{transform:rotate(.8deg)}
+.ways>a span,.wb span{font-family:"Special Elite",monospace;font-size:15px}
+.ways>a:hover,.wb:hover,.wb[aria-expanded=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .sup .mail{font-size:17px;margin-top:18px}
 .mail a{font-family:"Archivo Black",sans-serif;text-decoration-color:var(--red);text-decoration-thickness:3px;overflow-wrap:anywhere}
 .sup .hl{font-size:24px;display:block;margin-top:18px;transform:rotate(-2deg)}
@@ -228,11 +259,28 @@ nav a:hover{background:var(--red);color:#fff;transform:rotate(-2deg)}
   <div>
     <div class="sh"><h2>Support</h2></div>
     <p>No label, no big publisher machine. Writing in Rusyn takes time, print runs are small, and most of the time my fee is zero. If you like the books, you can chip in, and it all goes into writing the next one.</p>
-    <p class="mail">Questions, readings, bank transfer? Write to me: <a href="mailto:imedjesi@gmail.com">imedjesi@gmail.com</a></p>
+    <p class="mail">Questions, readings, signed copies? Write to me: <a href="mailto:imedjesi@gmail.com">imedjesi@gmail.com</a></p>
     <span class="hl">thanks, really ♥</span>
   </div>
-  <div class="ways">
-    <a href="https://ko-fi.com/" target="_blank" rel="noopener">Buy me a coffee <span>Ko-fi</span></a>
+  <div class="pay">
+    <div class="ways">
+      <!-- KO-FI: when the page exists, put this line back (with the real link) above the Serbia button:
+      <a href="https://ko-fi.com/YOURNAME" target="_blank" rel="noopener">Buy me a coffee <span>Ko-fi · from abroad</span></a> -->
+      <button type="button" class="wb" id="rsb" aria-expanded="false" aria-controls="rsp">Buy me a coffee from Serbia <span>IPS QR ▾</span></button>
+      <div class="pc scrap rs" id="rsp" hidden>
+        <p>Scan with your mobile banking app (<b>IPS skeniraj</b>), check the amount and confirm. Instant, no platform fees.</p>
+        <div class="qrbox"><div id="qr" class="qr"></div><p class="qrn" id="qrn"></p></div>
+        <p class="small" id="acctn"></p>
+      </div>
+      <button type="button" class="wb" id="eub" aria-expanded="false" aria-controls="eup">Buy me a coffee from the EU <span>SEPA · IBAN ▾</span></button>
+      <div class="pc scrap rs" id="eup" hidden>
+        <p>Send euros from your bank (SEPA transfer). Pick the code your banking app reads, or copy the details below.</p>
+        <div class="qtabs" id="qtabs" role="tablist"><button type="button" role="tab" data-q="epc" aria-selected="true">EU · GiroCode</button><button type="button" role="tab" data-q="pbs" aria-selected="false">Slovensko · PAY by square</button></div>
+        <div class="qrbox"><div id="eqr" class="qr"></div><p class="qrn" id="eqrn"></p></div>
+        <div class="iban" id="iban"></div>
+        <p class="small">Low fees within SEPA; the exact fee depends on your bank. If your bank asks for the full postal address or you are sending from outside the SEPA area, write to me and I'll send you the complete bank instructions.</p>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -243,7 +291,7 @@ footer .f{font-family:"Permanent Marker",cursive;font-size:26px}
 footer a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px}
 </style>
 <footer><div class="w">
-  <div class="f">Ivan Medeši</div>
+  <div class="f">Ivan Medesi</div>
   <div>Contact: <a href="mailto:imedjesi@gmail.com">imedjesi@gmail.com</a></div>
   <div>© 2026 · copy it, pass it on</div>
 </div></footer>
@@ -259,7 +307,7 @@ const PHOTO='ivan.jpg';
 const fonts=['"Abril Fatface",serif','"Archivo Black",sans-serif','"Rubik Mono One",sans-serif','"Special Elite",monospace','"Permanent Marker",cursive','Georgia,serif'];
 const looks=[['var(--pap)','var(--ink)'],['var(--ink)','var(--pap)'],['var(--red)','#fff'],['#f4e04d','#111'],['var(--pap)','var(--red)']];
 let k=0;
-document.getElementById('ransom').innerHTML='Ivan Medeši'.split(' ').map(w=>`<span class="word">${[...w].map(ch=>{k++;const [bg,fg]=looks[(k*3)%looks.length];const r=((k*37)%9-4)*1.4;return `<span aria-hidden="true" style="font-family:${fonts[(k*5)%fonts.length]};background:${bg};color:${fg};transform:rotate(${r}deg)">${esc(ch)}</span>`}).join('')}</span>`).join('');
+document.getElementById('ransom').innerHTML='Ivan Medesi'.split(' ').map(w=>`<span class="word">${[...w].map(ch=>{k++;const [bg,fg]=looks[(k*3)%looks.length];const r=((k*37)%9-4)*1.4;return `<span aria-hidden="true" style="font-family:${fonts[(k*5)%fonts.length]};background:${bg};color:${fg};transform:rotate(${r}deg)">${esc(ch)}</span>`}).join('')}</span>`).join('');
 
 /* BOOKS: put a cover image path in "img" (e.g. "jedenie.jpg") and real URLs in "shops" */
 const books=[
@@ -269,37 +317,54 @@ const books=[
  {t:'Tajný priateľ',y:2026,pub:'poetry, in Slovak · out October 2026',prize:'',img:'tajny-priatel.jpg',
   d:'His most recent collection of poems. (Short description to come.)',
   shops:[['Martinus','https://www.martinus.sk/4509059-tajny-priatel/kniha'],['Artforum','https://www.artforum.sk/katalog/1027680/tajny-priatel']]},
- {t:'Vilkovia',y:2021,pub:'published in Slovakia',prize:'',img:'vilkovia.jpg',
-  d:'Published in Slovakia in 2021. (Short description to come.)',
+ {t:'Vilkovia',y:2021,pub:'Valal, Slovakia · illustrated by Dženis Ex',prize:'Anasoft litera 2022 · final five',prizeUrl:'https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/vilkovia',img:'vilkovia.jpg',
+  d:'A dystopia about men left idle under the hard boot of emancipation: can the old-fashioned decency of true slackers survive the zeal of self-appointed saviours, guitar virtuosos and seasoned email forwarders? Translated from the East Slovak manuscript by Maroš Volovár.',
   shops:[['Martinus','https://www.martinus.sk/1267981-vilkovia/kniha'],['Artforum','https://www.artforum.sk/katalog/155506/vilkovia']]},
- {t:'Jedenie',y:2018,pub:'stories, published in Slovakia',prize:'Anasoft litera 2019',img:'jedenie.jpg',
+ {t:'Jedenie',y:2018,pub:'stories, published in Slovakia',prize:'Winner of Anasoft litera 2019',prizeUrl:'https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/jedenie',img:'jedenie.jpg',
   d:'Longer stories in which a meal is where everything comes out: family, memory and what is never said aloud.',
   shops:[['Martinus','https://www.martinus.sk/944157-jedenie/607513']],
   tr:[['Hungarian','Evészet','https://www.libri.hu/konyv/ivan_medjesi.eveszet.html'],['Polish','Jedzenie','https://www.sklep.ha.art.pl/pl/p/Ivan-Medesi-Jedzenie%2C-tlum.-Magdalena-Bystrzak%2C-Olga-Stawinska/650'],['Czech','Jezení','https://www.martinus.sk/838987-jezeni/kniha'],['Russian','Поглощение','#']]},
  {t:'Kvaśna kňižka',y:2010,pub:'satirical poems, feuilletons and articles',prize:'',img:'kvasna-knizka.jpg',
   d:'A selection of short satirical pieces, his first book published in Slovakia.',
   shops:[['Martinus','https://www.martinus.sk/818701-kvasna-knizka/kniha']]},
- {t:'Шпацири по сподку дунца',y:2011,pub:'novel, in Rusyn',prize:'',img:'spaciri.jpg',
+ {t:'Шпацири по сподку дунца',y:2011,me:true,pub:'novel, in Rusyn',prize:'',img:'spaciri.jpg',
   d:'A novel written in Rusyn. (Short description to come.)',
   shops:[]},
- {t:'Хтошка од мнє двох нєнормални',y:2007,pub:'short stories, in Rusyn',prize:'',img:'',
+ {t:'Хтошка од мнє двох нєнормални',y:2007,pub:'short stories, in Rusyn',prize:'',img:'htoska.jpg',pos:'left center',
   d:'A collection of short stories written in Rusyn. (Short description to come.)',
-  shops:[]},
- {t:'Trilogija',y:'',pub:'poetry, co-author',prize:'A. Duchnovič Prize',img:'',
-  d:'A collaborative poetry collection, honoured for its contribution to Rusyn literature.',
   shops:[]}
 ];
 books.sort((a,b)=>(b.sy||b.y||0)-(a.sy||a.y||0));
-const cover=(b,i)=>`<div class="cv p${i%6}${b.img?' real':''}">${b.img?`<img src="${esc(b.img)}" alt="Cover of ${esc(b.t)}">`:''}<b>${esc(b.t)}</b><small>IVAN MEDEŠI</small></div>`;
+const cover=(b,i)=>`<div class="cv p${i%6}${b.img?' real':''}">${b.img?`<img src="${esc(b.img)}" alt="Cover of ${esc(b.t)}"${b.pos?` style="object-position:${esc(b.pos)}"`:''}>`:''}<b>${esc(b.t)}</b><small>${esc(b.au||'IVAN MEDESI')}</small></div>`;
 document.getElementById('booklist').innerHTML=books.map((b,i)=>`
  <article class="book scrap">${cover(b,i)}
   <div>
    <h3>${esc(b.t)}</h3>
    <p class="meta">${[b.y,b.pub].filter(Boolean).map(esc).join(' / ')}</p>
-   ${b.prize?`<span class="prize">★ ${esc(b.prize)}</span>`:''}
+   ${b.prize?(b.prizeUrl?`<a class="prize" href="${esc(b.prizeUrl)}" target="_blank" rel="noopener">★ ${esc(b.prize)} ↗</a>`:`<span class="prize">★ ${esc(b.prize)}</span>`):''}
    <p>${esc(b.d)}</p>
    ${b.tr?`<div class="tr"><span>translations:</span>${b.tr.map(([l,t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><em>${esc(t)}</em>&nbsp;/ ${esc(l)}</a>`).join('')}</div>`:''}
-   <div class="shops">${b.shops.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} →</a>`).join('')}<a class="me" href="mailto:imedjesi@gmail.com?subject=${encodeURIComponent('Book: '+b.t)}">Buy from me ✉</a></div>
+   <div class="shops">${b.shops.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} →</a>`).join('')}${b.me?`<a class="me" href="mailto:imedjesi@gmail.com?subject=${encodeURIComponent('Book: '+b.t)}">Buy from me ✉</a>`:''}</div>
+  </div>
+ </article>`).join('');
+
+/* ALSO IN: {t title, by author/editor, pub publisher, y year, k kind, d note, img cover file, shops [['Shop','link']]} */
+const also=[
+ {t:'Od Roznera k Medešimu: Skica prozaického desaťročia',by:'Vladimír Barborík',pub:'Horská lucerna',y:2026,k:'Literary study',img:'od-roznera.jpg',d:'A critic\'s reading of eight Slovak prose books of the past decade, from Rozner to Medesi.',shops:[['Artforum','https://www.artforum.sk/katalog/1021802/od-roznera-k-medesimu-skica-prozaickeho-desatrocia']]},
+ {t:'Mastný muž',by:'Balla, Darovec, Erdélyi, Gibová, Hochholczerová, Janáč, Medesi, Micenková, Pupala, Štefánik, Vadas',au:'11 authors',pub:'KK Bagala',y:2023,k:'Anthology',img:'mastny-muz.jpg',d:'Eleven Slovak writers, eleven darkly funny stories, all with the same title. Who wrote which one is left for the reader to guess.',shops:[['Artforum','https://www.artforum.sk/katalog/181584/mastny-muz']]},
+ {t:'Nemastná-neslaná',by:'Balla, Darovec, Erdélyi, Gibová, Hochholczerová, Janáč, Medesi, Micenková, Pupala, Štefánik, Vadas',au:'11 authors',pub:'KK Bagala',y:2026,k:'Anthology',img:'nemastna-neslana.jpg',d:'The sequel to Mastný muž: the same eleven writers, a shared hero and unsigned stories, so the guessing game goes on.',shops:[['Artforum','https://www.artforum.sk/katalog/1023889/nemastna-neslana']]},
+ {t:'Trilogija',by:'Slavko Vinaji, Natalia Ribović, Ivan Medesi',pub:'Ruske slovo',y:2006,k:'Poetry · three authors',prize:'A. Duchnovič Prize 2007',img:'trilogija.jpg',d:'A poetry collection by three authors: Slavko Vinaji, Natalia Ribović and Ivan Medesi. It won the A. Duchnovič Prize for Rusyn literature in 2007.',shops:[]},
+ {t:'Дзеци з урбаного гумна',by:'Julijan Tamaš (ed.)',pub:'Mak',y:'',k:'Anthology',img:'dzeci-humno.jpg',d:'An anthology of Rusyn youth literature from 1990 to 2010, with Ivan Medesi among the authors.',shops:[]}
+];
+document.getElementById('alsolist').innerHTML=also.sort((a,b)=>(b.y||0)-(a.y||0)).map((a,i)=>`
+ <article class="book scrap">${cover({t:a.t,img:a.img,pos:a.pos,au:(a.au||a.by||'').toUpperCase()},i+3)}
+  <div>
+   <span class="ak">${esc(a.k)}</span>
+   <h3>${esc(a.t)}</h3>
+   <p class="meta">${[a.by,a.pub,a.y].filter(Boolean).map(esc).join(' / ')}</p>
+   ${a.prize?`<span class="prize">★ ${esc(a.prize)}</span>`:''}
+   ${a.d?`<p>${esc(a.d)}</p>`:''}
+   <div class="shops">${(a.shops||[]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} →</a>`).join('')}</div>
   </div>
  </article>`).join('');
 
@@ -308,7 +373,7 @@ const st=books.map(b=>`${esc(b.t)}<i>✕</i>`).join('');
 document.getElementById('strip').innerHTML=st+st;
 
 /* photo */
-document.getElementById('mug').innerHTML=`<div class="ph">${PHOTO?`<img src="${esc(PHOTO)}" alt="Ivan Medeši">`:'<b>IM</b>'}</div><figcaption>${PHOTO?'Ivan Medeši – Shuks':'photo goes here'}</figcaption>`;
+document.getElementById('mug').innerHTML=`<div class="ph">${PHOTO?`<img src="${esc(PHOTO)}" alt="Ivan Medesi">`:'<b>IM</b>'}</div><figcaption>${PHOTO?'Ivan Medesi':'photo goes here'}</figcaption>`;
 
 /* NEWS */
 const news=[
@@ -316,39 +381,71 @@ const news=[
 ];
 document.getElementById('newslist').innerHTML=news.map(([d,h,p])=>`<article class="scrap"><time>${esc(d)}</time><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
 
+/* IPS QR (Serbia): put the QR image file from the bank app here, e.g. IMG:'ips-qr.png' */
+const IPS={IMG:'ips-qr.png',NAME:'Ivan Međesi',PURPOSE:'Podrška za knjigu'};
+{const box=document.getElementById('qr'),note=document.getElementById('qrn');
+ if(IPS.IMG){box.className='qr';box.innerHTML=`<img src="${esc(IPS.IMG)}" alt="IPS QR code for a donation">`;note.textContent='Suggested: 500 RSD. You can change the amount in your app before you confirm.'}
+ else{box.className='qr ph';box.innerHTML='<b>sample<br>QR</b>';note.textContent='Sample: the real code appears here soon.'}
+ document.getElementById('acctn').textContent=`Recipient: ${IPS.NAME} · Purpose: ${IPS.PURPOSE}`;}
+/* SEPA (EU): fill IBAN, BIC, NAME exactly as on the euro account; QR = EPC QR image file, e.g. 'epc-qr.png' */
+const SEPA={IBAN:'RS35 2059 0310 2953 4638 95',BIC:'KOBBRSBG',NAME:'Ivan Međeši',CITY:'Ruski Krstur, Serbia',BANK:'NLB Komercijalna banka AD Beograd',REF:'Donation',QR:'epc-qr.png',PBS:'pbs-qr.png'};
+{const box=document.getElementById('eqr'),note=document.getElementById('eqrn');
+ const showQ=k=>{const f=k==='pbs'?SEPA.PBS:SEPA.QR;box.className='qr';box.innerHTML=`<img src="${esc(f)}" alt="${k==='pbs'?'PAY by square':'EPC'} QR code for a donation">`;note.textContent=k==='pbs'?'Pre slovenské bankové aplikácie. Navrhovaná suma 3 €, môžete ju zmeniť.':'For banking apps that read EPC / GiroCode (e.g. Germany, Austria, Netherlands, Belgium, Finland). Suggested: 3 €, you can change it.';document.querySelectorAll('#qtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.q===k))};
+ document.getElementById('qtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showQ(b.dataset.q)});
+ if(SEPA.QR){showQ('epc')}
+ else{box.className='qr ph';box.innerHTML='<b>sample<br>QR</b>';note.textContent='Sample: the real code and account details appear here soon.'}
+ const rows=[['IBAN',SEPA.IBAN],['BIC / SWIFT',SEPA.BIC],['Name',SEPA.NAME],['Town',SEPA.CITY],['Bank',SEPA.BANK],['Reference',SEPA.REF]];
+ const ib=document.getElementById('iban');
+ ib.innerHTML=rows.map(([k,v],i)=>`<div><span>${esc(k)}</span><b>${esc(v)}</b>${(i<2&&(i?SEPA.BIC:SEPA.IBAN))?`<button type="button" data-c="${esc(v.replace(/\s/g,''))}">Copy</button>`:''}</div>`).join('');
+ ib.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied ✓'}catch{b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)});}
+const tog=(bid,pid,lab)=>document.getElementById(bid).addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById(pid),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=lab+(o?' ▴':' ▾')});
+tog('eub','eup','SEPA · IBAN');
+document.getElementById('rsb').addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById('rsp'),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'IPS QR ▴':'IPS QR ▾'});
+
 /* ARTICLES: [date YYYY-MM-DD or YYYY-MM, outlet, title, author(s), kind, url or ''] */
 const articles=[
- ['2018-06-01','HN magazín','„Z Vojvodiny by sme odísť chceli všetci“','Iveta Grznárová','Interview','https://www.anasoftlitera.sk/_user/documents/HN_magazin_2018-6-s.22-24_Iveta%20Grznarova%20o%20knihe%20Jedenie.pdf'],
- ['2018-07-04','A2 (no. 14/2018)','Prepáčme, bo prepáčiť mu treba','Michal Špína','Review','https://www.advojka.cz/archiv/2018/14/prepacme-bo-prepacit-mu-treba'],
- ['2018-12-01','Denník N','Viac ako 40 tipov na nové dobré knihy','Balla','Review','https://dennikn.sk/1312148/neviete-co-citat-alebo-chcete-tip-na-darcek-pozrite-si-viac-ako-styridsat-tipov-na-nove-dobre-knihy/'],
- ['2019-01-02','Pravda','Kniha týždňa: Energia rozprávania. Maco Mlieč na tripe','Vladimír Barborík','Feature','https://kultura.pravda.sk/kniha/clanok/496990-kniha-tyzdna-energia-rozpravania-maco-mliec-na-tripe/'],
- ['2019-01-07','Plav','„Nová vlna usratej chmárky“','Michal Jareš','Review','https://plav.sk/node/137'],
- ['2019-01-24','Knižná revue','O veciach doma schovaných','Radoslav Passia','Review','http://www.litcentrum.sk/recenzie/o-veciach-doma-schovanych'],
- ['2019-02-01','SME','Noc na dedine bola demonštráciou vikinského ožranstva','Radoslav Passia','Feature','https://komentare.sme.sk/c/22040127/noc-na-dedine-bola-demonstraciou-vikinskeho-ozranstva.html'],
- ['2019-02-04','Rádio_FM','Pena dní_FM s Ivanom Medešiom a Marošom Volovárom','Mário Gešvantner','Radio','https://www.mixcloud.com/radiofm/pena-dni_fm-622019/'],
- ['2019-02-05','Literárne noviny','Vytie zo psojebiny','Ivan Kollár','Review','https://literarnenoviny.sk/clanky/vytie-zo-psojebiny/'],
- ['2019-02-12','Denník N','Svetlo na konci tráviaceho traktu','Patrik Garaj','Review','https://dennikn.sk/1379160/svetlo-na-konci-traviaceho-traktu/'],
- ['2019-02-13','Radio Wave','Spisovatel Ivan Medeši: Psaní je pro mě msta systému','Alžběta Medková','Interview','https://wave.rozhlas.cz/spisovatel-ivan-medesi-psani-je-pro-me-msta-systemu-7761366'],
- ['2019-03-01','Plav','… keď počujem harmoniku, mám po nálade','Vladimír Barborík','Interview','https://plav.sk/node/143'],
- ['2019-03-13','Rádio Devín','Kniha Jedenie osviežila slovenskú literatúru','Andrea Makýšová Volárová','Radio','https://devin.rtvs.sk/clanky/kulturny-dennik/191009/kniha-jedenie-osviezila-slovensku-literaturu'],
- ['2019-03-22','Rádio Devín','Cyklus: Desiatka Anasoft litera 2019','Ivica Ruttkayová','Radio','http://devin.rtvs.sk/clanky/temy/191163/cyklus-desiatka-anasoft-litera-2019'],
- ['2019-04-24','Knižná revue (04/2019)','Z Karpát do Vojvodiny a späť','Andrea Makýšová Volárová','Interview',''],
- ['2019-04-27','Anasoft litera podcast','Rozhovor s Ivanom Medešim a Marošom Volovárom na Litera feste 2019','Andrea Makýšová Volárová','Podcast','https://www.mixcloud.com/Anasof_litera/rozhovor-s-ivanom-mede%C5%A1im-a-maro%C5%A1om-volov%C3%A1rom-na-litera-feste-2019/'],
- ['2019-04-29','Literárny kvocient','LQ#25 Jedenie / Čisté zviera','Vladimír Barborík, Marta Součková, Marka Klapáková; moderated by Peter Darovec','Video','https://www.youtube.com/watch?v=m6bqqvIANy4'],
- ['2019-05-23','Rozum (May 2019)','Ivan Medeši: Je to potvrdenie, že nie som totálny lúzer','Iris Kopcsayová','Interview',''],
- ['2019-05-23','Rozum (May 2019)','Literárni radikáli. K prózam Ivana Medešiho a Mila Janáča','Peter Darovec','Review',''],
- ['2019-06','Fraktál (vol. II, no. 2)','Jedenie, trávanie atakďalej','Dalfar','Review',''],
- ['2019-07','Kapitál (no. 7–8)','Jednohubka (Dva pohľady na prózu Jedenie)','Marta Součková, Michal Tallo','Review',''],
- ['','Denník N · Medzi knihami','Ivan Medeši: Jedenie (excerpt)','','Excerpt','https://medziknihami.dennikn.sk/clanky/ivan-medesi-jedenie/']
+ ['2018-06-01','HN magazín','„Z Vojvodiny by sme odísť chceli všetci“','Iveta Grznárová','Interview','https://www.anasoftlitera.sk/_user/documents/HN_magazin_2018-6-s.22-24_Iveta%20Grznarova%20o%20knihe%20Jedenie.pdf','Jedenie'],
+ ['2018-07-04','A2 (no. 14/2018)','Prepáčme, bo prepáčiť mu treba','Michal Špína','Review','https://www.advojka.cz/archiv/2018/14/prepacme-bo-prepacit-mu-treba','Jedenie'],
+ ['2018-12-01','Denník N','Viac ako 40 tipov na nové dobré knihy','Balla','Review','https://dennikn.sk/1312148/neviete-co-citat-alebo-chcete-tip-na-darcek-pozrite-si-viac-ako-styridsat-tipov-na-nove-dobre-knihy/','Jedenie'],
+ ['2019-01-02','Pravda','Kniha týždňa: Energia rozprávania. Maco Mlieč na tripe','Vladimír Barborík','Feature','https://kultura.pravda.sk/kniha/clanok/496990-kniha-tyzdna-energia-rozpravania-maco-mliec-na-tripe/','Jedenie'],
+ ['2019-01-07','Plav','„Nová vlna usratej chmárky“','Michal Jareš','Review','https://plav.sk/node/137','Jedenie'],
+ ['2019-01-24','Knižná revue','O veciach doma schovaných','Radoslav Passia','Review','http://www.litcentrum.sk/recenzie/o-veciach-doma-schovanych','Jedenie'],
+ ['2019-02-01','SME','Noc na dedine bola demonštráciou vikinského ožranstva','Radoslav Passia','Feature','https://komentare.sme.sk/c/22040127/noc-na-dedine-bola-demonstraciou-vikinskeho-ozranstva.html','Jedenie'],
+ ['2019-02-04','Rádio_FM','Pena dní_FM s Ivanom Medešiom a Marošom Volovárom','Mário Gešvantner','Radio','https://www.mixcloud.com/radiofm/pena-dni_fm-622019/','Jedenie'],
+ ['2019-02-05','Literárne noviny','Vytie zo psojebiny','Ivan Kollár','Review','https://literarnenoviny.sk/clanky/vytie-zo-psojebiny/','Jedenie'],
+ ['2019-02-12','Denník N','Svetlo na konci tráviaceho traktu','Patrik Garaj','Review','https://dennikn.sk/1379160/svetlo-na-konci-traviaceho-traktu/','Jedenie'],
+ ['2019-02-13','Radio Wave','Spisovatel Ivan Medeši: Psaní je pro mě msta systému','Alžběta Medková','Interview','https://wave.rozhlas.cz/spisovatel-ivan-medesi-psani-je-pro-me-msta-systemu-7761366','Jedenie'],
+ ['2019-03-01','Plav','… keď počujem harmoniku, mám po nálade','Vladimír Barborík','Interview','https://plav.sk/node/143','Jedenie'],
+ ['2019-03-13','Rádio Devín','Kniha Jedenie osviežila slovenskú literatúru','Andrea Makýšová Volárová','Radio','https://devin.rtvs.sk/clanky/kulturny-dennik/191009/kniha-jedenie-osviezila-slovensku-literaturu','Jedenie'],
+ ['2019-03-22','Rádio Devín','Cyklus: Desiatka Anasoft litera 2019','Ivica Ruttkayová','Radio','http://devin.rtvs.sk/clanky/temy/191163/cyklus-desiatka-anasoft-litera-2019','Jedenie'],
+ ['2019-04-24','Knižná revue (04/2019)','Z Karpát do Vojvodiny a späť','Andrea Makýšová Volárová','Interview','','Jedenie'],
+ ['2019-04-27','Anasoft litera podcast','Rozhovor s Ivanom Medešim a Marošom Volovárom na Litera feste 2019','Andrea Makýšová Volárová','Podcast','https://www.mixcloud.com/Anasof_litera/rozhovor-s-ivanom-mede%C5%A1im-a-maro%C5%A1om-volov%C3%A1rom-na-litera-feste-2019/','Jedenie'],
+ ['2019-04-29','Literárny kvocient','LQ#25 Jedenie / Čisté zviera','Vladimír Barborík, Marta Součková, Marka Klapáková; moderated by Peter Darovec','Video','https://www.youtube.com/watch?v=m6bqqvIANy4','Jedenie'],
+ ['2019-05-23','Rozum (May 2019)','Ivan Medeši: Je to potvrdenie, že nie som totálny lúzer','Iris Kopcsayová','Interview','','Jedenie'],
+ ['2019-05-23','Rozum (May 2019)','Literárni radikáli. K prózam Ivana Medešiho a Mila Janáča','Peter Darovec','Review','','Jedenie'],
+ ['2019-06','Fraktál (vol. II, no. 2)','Jedenie, trávanie atakďalej','Dalfar','Review','','Jedenie'],
+ ['2019-07','Kapitál (no. 7–8)','Jednohubka (Dva pohľady na prózu Jedenie)','Marta Součková, Michal Tallo','Review','','Jedenie'],
+ ['','Denník N · Medzi knihami','Ivan Medeši: Jedenie (excerpt)','','Excerpt','https://medziknihami.dennikn.sk/clanky/ivan-medesi-jedenie/','Jedenie'],
+ ['2019-09-26','Ruske slovo','Потвердзенє же язик литератури универзални','Miron Džunja','News','https://www.ruskeslovo.com/%D0%BF%D0%BE%D1%82%D0%B2%D0%B5%D1%80%D0%B4%D0%B7%D0%B5%D0%BD%D1%94-%D0%B6%D0%B5-%D1%8F%D0%B7%D0%B8%D0%BA-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B8-%D1%83%D0%BD%D0%B8%D0%B2%D0%B5/','Jedenie'],
+ ['2020-01-30','Storyteller','Ivan Medeši: „Moje písanie je hranie garážového rock\'n\'rollu“','Vladimíra Dorčová Valtnerová','Interview','https://www.storyteller.rs/ivan-medesi-moje-pisanie-je-hranie-garazoveho-rocknrollu/','Jedenie'],
+ ['2021-03-31','Autonomija','Miron Džunja: Teško je bilo poverovati da o nagradi odlučuju samo literarni kriterijumi','Miron Džunja (Ruske slovo); adapted by Boris Varga','Interview','https://autonomija.info/miron-dzunja-tesko-je-bilo-poverovati-da-o-nagradi-odlucuju-samo-literarni-kriterijumi/','Jedenie'],
+ ['2021-07-10','Plav','Variácie dedinskej burlesky','Tamara Janecová','Review','https://plav.sk/node/238','Vilkovia'],
+ ['2021-08-18','Denník N','Na hnusný svet hnusná záplata. Medeši navaril novú dávku poetiky zmaru','Patrik Garaj','Review','https://dennikn.sk/2507353/na-hnusny-svet-hnusna-zaplata-medesi-navaril-novu-davku-poetiky-zmaru/','Vilkovia'],
+ ['2021-10-08','Literárny kvocient','LQ #43: Krv je len voda / Vilkovia','Peter Darovec, Marta Součková, Mária Klapáková, Vladimír Barborík','Video','https://www.youtube.com/watch?v=fuGY2WMojgI','Vilkovia'],
+ ['2021-11-20','SME','Najradšej by sa obesil na kríži s polmetrovým džointom v ústach','Ivana Zacharová','Review','https://kultura.sme.sk/c/22787211/najradsej-by-sa-obesil-na-krizi-s-polmetrovym-dzointom-v-ustach.html','Vilkovia'],
+ ['2022-02-07','Literárne noviny','Vymetači análov molocha civilizácie','Ivan Kollár','Review','https://literarnenoviny.sk/clanky/vymetaci-analov-molocha-civilizacie/','Vilkovia'],
+ ['2022','Rádio Devín','Poznáme 10-tku ceny Anasoft litera 2022 (jury statement by Tamara Janecová)','','Radio','https://devin.rtvs.sk/clanky/temy/285258/pozname-10-tku-ceny-anasoft-litera-2022','Vilkovia'],
+ ['2022-07-15','Hlas ľudu','Ivan Medeši: Mám rád všetko to, čo mladí nemajú radi','S. Lenhart','Interview','https://hl.rs/ivan-medesi-mam-rad-vsetko-to-co-mladi-nemaju-radi/','Vilkovia'],
+ ['2022-06-22','Anasoft litera','Ivan Medeši a Maroš Volovár na Litera feste','Vladimír Barborík','Video','https://www.facebook.com/anasoft.litera/videos/1089076688700740','Vilkovia']
 ].sort((a,b)=>(b[0]||'9').localeCompare(a[0]||'9'));
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fd=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return (dd?(+dd)+' ':'')+MON[+m-1]+' '+y};
+const fd=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return m?(dd?(+dd)+' ':'')+MON[+m-1]+' '+y:y};
 const verb={Radio:'Listen',Podcast:'Listen',Video:'Watch'};
-const groups=[['All',()=>true],['Reviews',k=>k==='Review'],['Interviews',k=>k==='Interview'||k==='Feature'],['Radio & video',k=>['Radio','Podcast','Video'].includes(k)]];
+const groups=[['All',()=>true],['Jedenie',(k,b)=>b==='Jedenie'],['Vilkovia',(k,b)=>b==='Vilkovia'],['Reviews',k=>k==='Review'],['Interviews',k=>k==='Interview'||k==='Feature'],['Radio & video',k=>['Radio','Podcast','Video'].includes(k)]];
 let g=0;
 const draw=()=>{
- document.getElementById('flt').innerHTML=groups.map(([n],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===g}">${esc(n)} (${articles.filter(a=>groups[i][1](a[4])).length})</button>`).join('');
- document.getElementById('artlist').innerHTML=articles.filter(a=>groups[g][1](a[4])).map(([d,pub,h,by,k,u])=>`<div class="ar"><div><span class="pub">${esc(pub)}</span><span class="d">${esc(fd(d))}</span><span class="kind">${esc(k)}</span></div><div><h3>${esc(h)}</h3>${by?`<p class="by">by ${esc(by)}</p>`:''}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${verb[k]||'Read it'} →</a>`:'<span class="np">in print</span>'}</div>`).join('');
+ document.getElementById('flt').innerHTML=groups.map(([n],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===g}">${esc(n)} (${articles.filter(a=>groups[i][1](a[4],a[6])).length})</button>`).join('');
+ document.getElementById('artlist').innerHTML=articles.filter(a=>groups[g][1](a[4],a[6])).map(([d,pub,h,by,k,u,bk])=>`<div class="ar"><div><span class="pub">${esc(pub)}</span><span class="d">${esc(fd(d))}</span><span class="kind">${esc(k)}${bk?` · ${esc(bk)}`:''}</span></div><div><h3>${esc(h)}</h3>${by?`<p class="by">by ${esc(by)}</p>`:''}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${verb[k]||'Read it'} →</a>`:'<span class="np">in print</span>'}</div>`).join('');
 };
 document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=+b.dataset.i;draw()}});
 draw();

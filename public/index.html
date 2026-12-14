@@ -122,7 +122,8 @@ nav a{flex:none}
 <div class="strip" aria-hidden="true"><div id="strip">Парализованя<i>✕</i>Tajný priateľ<i>✕</i>Vilkovia<i>✕</i>Jedenie<i>✕</i>Шпацири по сподку дунца<i>✕</i>Kvaśna kňižka<i>✕</i>Хтошка од мнє двох нєнормални<i>✕</i>Парализованя<i>✕</i>Tajný priateľ<i>✕</i>Vilkovia<i>✕</i>Jedenie<i>✕</i>Шпацири по сподку дунца<i>✕</i>Kvaśna kňižka<i>✕</i>Хтошка од мнє двох нєнормални<i>✕</i></div></div>
 
 <style>
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:44px 32px}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+@media(max-width:760px){.books{grid-template-columns:minmax(0,1fr)}}
 .book{display:grid;grid-template-columns:126px minmax(0,1fr);gap:18px;padding:26px 20px 20px}
 .book:nth-child(3n+1){transform:rotate(-1deg)}.book:nth-child(3n+2){transform:rotate(.8deg)}.book:nth-child(3n){transform:rotate(-.4deg)}
 .cv{width:126px;aspect-ratio:2/3;padding:10px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:2px solid var(--ink);filter:contrast(1.2)}

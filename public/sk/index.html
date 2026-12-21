@@ -145,7 +145,7 @@ a.prize:hover{text-decoration:underline}
 .book p.bd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
 .tr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px}
 .tr span{text-decoration:underline wavy var(--red);margin-right:2px}
-.tr a{border:1.5px dashed var(--ink);padding:3px 8px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.tr a,.tr .tx{border:1.5px dashed var(--ink);padding:3px 8px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;font-weight:400}
 .tr a:hover{background:var(--ink);color:var(--pap)}
 .shops{display:flex;flex-wrap:wrap;gap:8px 16px}
 .shops a{font-family:"Archivo Black",sans-serif;font-size:14px;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px;min-height:36px;display:inline-flex;align-items:center}
@@ -183,8 +183,8 @@ a.prize:hover{text-decoration:underline}
    <h3 lang="sk"><a class="bt" href="tajny-priatel/index.html">Tajný priateľ</a></h3>
    <p class="meta">2026 / poézia, po slovensky · vyšla v októbri 2026</p>
    
-   <p class="bd">Jeho najnovšia básnická zbierka. (Krátky opis čoskoro.)</p>
-   
+   <p class="bd">Básne zbierané v rokoch 2010 až 2026: o živote v izolovanom prostredí, o malom meste, ktoré sa pomaly rozpadá, a o snívaní o veľkom svete, ktorý sa akoby odohráva v nejakom inom vesmíre. Tieto texty uvažujú o tom, prečo priemerný obyvateľ tohto miesta nikdy nebežal pred býkom v Španielsku ani si nevypočul Satieho na parížskom Montmartri, a namiesto toho vysvetľujú, ako 156-centimetrová mrkva vyvolá tektonický otras na uliciach toho malého mesta a prečo starý mlyn pôsobí ako lákavá sexuálna príležitosť.</p>
+   <div class="tr"><span>preklady:</span><b class="tx"><em>Tajemni prijatelj</em>&nbsp;/ rusínsky</b></div>
    <div class="shops"><a href="https://www.martinus.sk/4509059-tajny-priatel/kniha" target="_blank" rel="noopener">Martinus →</a><a href="https://www.artforum.sk/katalog/1027680/tajny-priatel" target="_blank" rel="noopener">Artforum →</a></div>
    <a class="more-b" href="tajny-priatel/index.html">Viac o knihe →</a>
   </div>
@@ -434,14 +434,6 @@ a.prize:hover{text-decoration:underline}
   <div class="pay">
     <div class="ways">
       <a href="https://ko-fi.com/ivanmedesi" target="_blank" rel="noopener">Kúp mi kávu odkiaľkoľvek <span>PayPal · Ko‑fi ↗</span></a>
-      <button type="button" class="wb" id="eub" aria-expanded="false" aria-controls="eup">Kúp mi kávu z EÚ <span>SEPA · IBAN ▾</span></button>
-      <div class="pc scrap rs" id="eup" hidden>
-        <p>Pošli eurá zo svojej banky (prevod SEPA). Vyber kód, ktorý tvoja banková aplikácia prečíta, alebo skopíruj údaje nižšie.</p>
-        <div class="qtabs" id="qtabs" role="tablist"><button type="button" role="tab" data-q="pbs" aria-selected="true">Slovensko · PAY by square</button><button type="button" role="tab" data-q="epc" aria-selected="false">EÚ · GiroCode</button></div>
-        <div class="qrbox"><div id="eqr" class="qr"><img src="../pbs-qr.png" alt="QR kód PAY by square na príspevok" loading="lazy"></div><p class="qrn" id="eqrn">Pre slovenské bankové aplikácie. Navrhovaná suma 3 €, môžeš ju zmeniť.</p></div>
-        <div class="iban" id="iban"><div><span>IBAN</span><b>RS35 2059 0310 2953 4638 95</b><button type="button" data-c="RS35205903102953463895">Kopírovať</button></div><div><span>BIC / SWIFT</span><b>KOBBRSBG</b><button type="button" data-c="KOBBRSBG">Kopírovať</button></div><div><span>Meno</span><b>Ivan Međeši</b></div><div><span>Obec</span><b>Ruski Krstur, Srbsko</b></div><div><span>Banka</span><b>NLB Komercijalna banka AD Beograd</b></div><div><span>Správa pre príjemcu</span><b>Dar</b></div></div>
-        <p class="small">V rámci SEPA sú poplatky nízke, presná výška závisí od tvojej banky. Ak banka žiada úplnú poštovú adresu alebo posielaš peniaze mimo oblasti SEPA, napíš mi a pošlem ti kompletné bankové údaje.</p>
-      </div>
       <button type="button" class="wb" id="rsb" aria-expanded="false" aria-controls="rsp">Kúp mi kávu zo Srbska <span>IPS QR ▾</span></button>
       <div class="pc scrap rs" id="rsp" hidden>
         <p>Naskenuj kód v mobilnom bankovníctve (<b>IPS skeniraj</b>), skontroluj sumu a potvrď. Platba prebehne hneď, bez poplatkov platformy.</p>
@@ -485,7 +477,8 @@ const books=[
   d:'Jeho najnovšia kniha: štyri poviedky „Konjecni krik paralizi“, „Pohrisni vitri“, „Akumulatorski son“ a „Hanjba“. Pre čitateľov od 18 rokov.',
   shops:[]},
  {t:'Tajný priateľ',slug:'tajny-priatel',lang:'sk',isbn:'9788097337636',pages:88,pb:'Východoslovenské združenie VALAL',y:2026,pub:'poézia, po slovensky · vyšla v októbri 2026',prize:'',img:'../tajny-priatel.jpg',
-  d:'Jeho najnovšia básnická zbierka. (Krátky opis čoskoro.)',
+  d:'Básne zbierané v rokoch 2010 až 2026: o živote v izolovanom prostredí, o malom meste, ktoré sa pomaly rozpadá, a o snívaní o veľkom svete, ktorý sa akoby odohráva v nejakom inom vesmíre. Tieto texty uvažujú o tom, prečo priemerný obyvateľ tohto miesta nikdy nebežal pred býkom v Španielsku ani si nevypočul Satieho na parížskom Montmartri, a namiesto toho vysvetľujú, ako 156-centimetrová mrkva vyvolá tektonický otras na uliciach toho malého mesta a prečo starý mlyn pôsobí ako lákavá sexuálna príležitosť.',
+  tr:[['rusínsky','Tajemni prijatelj','']],
   shops:[['Martinus','https://www.martinus.sk/4509059-tajny-priatel/kniha'],['Artforum','https://www.artforum.sk/katalog/1027680/tajny-priatel']]},
  {t:'Vilkovia',slug:'vilkovia',lang:'sk',isbn:'9788097337629',pages:240,pb:'Východoslovenské združenie VALAL',y:2021,pub:'Valal, Slovensko · ilustroval Dženis Ex',prize:'Anasoft litera 2022 · finálová päťka',prizeUrl:'https://www.anasoftlitera.sk/main/anasoft-litera/autori/medesi-ivan/vilkovia',img:'../vilkovia.jpg',
   d:'Dystópia o mužoch odsúdených na nečinnosť pod tvrdou čižmou emancipácie: prežije staromódna slušnosť pravých flákačov horlivosť samozvaných spasiteľov, gitarových virtuózov a ostrieľaných preposielačov e-mailov? Z východoslovenského rukopisu preložil Maroš Volovár.',
@@ -513,7 +506,7 @@ document.getElementById('booklist').innerHTML=books.map((b,i)=>`
    <p class="meta">${[b.y,b.pub].filter(Boolean).map(esc).join(' / ')}</p>
    ${b.prize?(b.prizeUrl?`<a class="prize" href="${esc(b.prizeUrl)}" target="_blank" rel="noopener">★ ${esc(b.prize)} ↗</a>`:`<span class="prize">★ ${esc(b.prize)}</span>`):''}
    <p class="bd">${esc(b.d)}</p>
-   ${b.tr?`<div class="tr"><span>preklady:</span>${b.tr.map(([l,t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><em>${esc(t)}</em>&nbsp;/ ${esc(l)}</a>`).join('')}</div>`:''}
+   ${b.tr?`<div class="tr"><span>preklady:</span>${b.tr.map(([l,t,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener"><em>${esc(t)}</em>&nbsp;/ ${esc(l)}</a>`:`<b class="tx"><em>${esc(t)}</em>&nbsp;/ ${esc(l)}</b>`).join('')}</div>`:''}
    <div class="shops">${b.shops.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} →</a>`).join('')}${b.me?`<a class="me" href="mailto:imedjesi@gmail.com?subject=${encodeURIComponent('Kniha: '+b.t)}">Kúp si ju odo mňa ✉</a>`:''}</div>
    <a class="more-b" href="${b.slug}/index.html">Viac o knihe →</a>
   </div>
@@ -562,17 +555,17 @@ const IPS={IMG:'../ips-qr.png',NAME:'Ivan Međesi',PURPOSE:'Podrška za knjigu'}
  document.getElementById('acctn').textContent=`Príjemca: ${IPS.NAME} · Účel: ${IPS.PURPOSE}`;}
 /* SEPA (EU): fill IBAN, BIC, NAME exactly as on the euro account; QR = EPC QR image file, e.g. 'epc-qr.png' */
 const SEPA={IBAN:'RS35 2059 0310 2953 4638 95',BIC:'KOBBRSBG',NAME:'Ivan Međeši',CITY:'Ruski Krstur, Srbsko',BANK:'NLB Komercijalna banka AD Beograd',REF:'Dar',QR:'../epc-qr.png',PBS:'../pbs-qr.png'};
-{const box=document.getElementById('eqr'),note=document.getElementById('eqrn');
+if(document.getElementById('eqr')){const box=document.getElementById('eqr'),note=document.getElementById('eqrn');
  const showQ=k=>{const f=k==='pbs'?SEPA.PBS:SEPA.QR;box.className='qr';box.innerHTML=`<img src="${esc(f)}" alt="QR kód ${k==='pbs'?'PAY by square':'EPC'} na príspevok" loading="lazy">`;note.textContent=k==='pbs'?'Pre slovenské bankové aplikácie. Navrhovaná suma 3 €, môžeš ju zmeniť.':'Pre bankové aplikácie, ktoré čítajú EPC / GiroCode (napr. Nemecko, Rakúsko, Holandsko, Belgicko, Fínsko). Navrhovaná suma 3 €, môžeš ju zmeniť.';document.querySelectorAll('#qtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.q===k))};
  document.getElementById('qtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showQ(b.dataset.q)});
- if(SEPA.PBS){showQ('pbs')}
+ if(SEPA.QR){showQ('epc')}
  else{box.className='qr ph';box.innerHTML='<b>sample<br>QR</b>';note.textContent='Sample: the real code and account details appear here soon.'}
  const rows=[['IBAN',SEPA.IBAN],['BIC / SWIFT',SEPA.BIC],['Meno',SEPA.NAME],['Obec',SEPA.CITY],['Banka',SEPA.BANK],['Správa pre príjemcu',SEPA.REF]];
  const ib=document.getElementById('iban');
  ib.innerHTML=rows.map(([k,v],i)=>`<div><span>${esc(k)}</span><b>${esc(v)}</b>${(i<2&&(i?SEPA.BIC:SEPA.IBAN))?`<button type="button" data-c="${esc(v.replace(/\s/g,''))}">Kopírovať</button>`:''}</div>`).join('');
  ib.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Skopírované ✓'}catch{b.textContent='Označ a skopíruj'}setTimeout(()=>b.textContent='Kopírovať',1800)});}
 const tog=(bid,pid,lab)=>document.getElementById(bid).addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById(pid),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=lab+(o?' ▴':' ▾')});
-tog('eub','eup','SEPA · IBAN');
+if(document.getElementById('eub'))tog('eub','eup','SEPA · IBAN');
 document.getElementById('rsb').addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById('rsp'),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'IPS QR ▴':'IPS QR ▾'});
 
 /* ARTICLES: [date YYYY-MM-DD or YYYY-MM, outlet, title, author(s), kind, url or ''] */

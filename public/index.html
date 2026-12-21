@@ -415,6 +415,12 @@ a.prize:hover{text-decoration:underline}
 .wb{font:inherit;color:inherit;text-align:start;cursor:pointer;width:100%}
 .ways>a,.wb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;text-decoration:none;font-family:"Archivo Black",sans-serif;min-height:48px;border:3px solid var(--ink);background:var(--pap)}
 #rsb{background:var(--ink);color:var(--bg);transform:rotate(-1deg)}
+#pat{border-style:dashed;transform:rotate(.6deg)}
+#pat.go{animation:pat .4s ease-in-out 2}
+@keyframes pat{0%,100%{transform:rotate(.6deg)}30%{transform:rotate(-2.5deg) scale(.97)}70%{transform:rotate(2.5deg) scale(.97)}}
+@media (prefers-reduced-motion:reduce){#pat.go{animation:none}}
+.patmsg{margin:-6px 0 0;font-family:"Permanent Marker",cursive;color:var(--red);font-size:20px;line-height:1.25;transform:rotate(-1.5deg)}
+.patmsg:empty{display:none}
 #eub{transform:rotate(.8deg)}
 .ways>a span,.wb span{font-family:"Special Elite",monospace;font-size:15px}
 .ways>a:hover,.wb:hover,.wb[aria-expanded=true]{background:var(--red);color:#fff;border-color:var(--red)}
@@ -439,6 +445,8 @@ a.prize:hover{text-decoration:underline}
         <div class="qrbox"><div id="qr" class="qr"><img src="ips-qr.png" alt="IPS QR code for a donation" loading="lazy"></div><p class="qrn" id="qrn">Suggested: 500 RSD. You can change the amount in your app before you confirm.</p></div>
         <p class="small" id="acctn">Recipient: Ivan Međesi · Purpose: Podrška za knjigu</p>
       </div>
+      <button type="button" class="wb" id="pat">Pat the writer on the back <span>free&nbsp;♥</span></button>
+      <p class="patmsg" id="patmsg" aria-live="polite"></p>
     </div>
   </div>
 </div></section>
@@ -565,6 +573,8 @@ if(document.getElementById('eqr')){const box=document.getElementById('eqr'),note
  ib.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied ✓'}catch{b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)});}
 const tog=(bid,pid,lab)=>document.getElementById(bid).addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById(pid),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=lab+(o?' ▴':' ▾')});
 if(document.getElementById('eub'))tog('eub','eup','SEPA · IBAN');
+const PATS=['*pat pat* Thanks. Now go and check whether you turned off the stove…','Pat received. Ivan sits up straighter and writes another line.','*pat pat* The next book just got one page closer, if not deeper'];
+{const b=document.getElementById('pat'),m=document.getElementById('patmsg');let i=Math.floor(Math.random()*PATS.length);b.addEventListener('click',()=>{i=(i+1)%PATS.length;m.textContent=PATS[i];b.classList.remove('go');void b.offsetWidth;b.classList.add('go')})}
 document.getElementById('rsb').addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById('rsp'),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'IPS QR ▴':'IPS QR ▾'});
 
 /* ARTICLES: [date YYYY-MM-DD or YYYY-MM, outlet, title, author(s), kind, url or ''] */

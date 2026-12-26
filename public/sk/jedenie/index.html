@@ -113,7 +113,7 @@ a.prize:hover{text-decoration:underline}
 .book p.bd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
 .tr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px}
 .tr span{text-decoration:underline wavy var(--red);margin-right:2px}
-.tr a{border:1.5px dashed var(--ink);padding:3px 8px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.tr a,.tr .tx{border:1.5px dashed var(--ink);padding:3px 8px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;font-weight:400}
 .tr a:hover{background:var(--ink);color:var(--pap)}
 .shops{display:flex;flex-wrap:wrap;gap:8px 16px}
 .shops a{font-family:"Archivo Black",sans-serif;font-size:14px;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px;min-height:36px;display:inline-flex;align-items:center}
@@ -219,6 +219,12 @@ a.prize:hover{text-decoration:underline}
 .wb{font:inherit;color:inherit;text-align:start;cursor:pointer;width:100%}
 .ways>a,.wb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;text-decoration:none;font-family:"Archivo Black",sans-serif;min-height:48px;border:3px solid var(--ink);background:var(--pap)}
 #rsb{background:var(--ink);color:var(--bg);transform:rotate(-1deg)}
+#pat{border-style:dashed;transform:rotate(.6deg)}
+#pat.go{animation:pat .4s ease-in-out 2}
+@keyframes pat{0%,100%{transform:rotate(.6deg)}30%{transform:rotate(-2.5deg) scale(.97)}70%{transform:rotate(2.5deg) scale(.97)}}
+@media (prefers-reduced-motion:reduce){#pat.go{animation:none}}
+.patmsg{margin:-6px 0 0;font-family:"Permanent Marker",cursive;color:var(--red);font-size:20px;line-height:1.25;transform:rotate(-1.5deg)}
+.patmsg:empty{display:none}
 #eub{transform:rotate(.8deg)}
 .ways>a span,.wb span{font-family:"Special Elite",monospace;font-size:15px}
 .ways>a:hover,.wb:hover,.wb[aria-expanded=true]{background:var(--red);color:#fff;border-color:var(--red)}

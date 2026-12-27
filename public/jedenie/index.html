@@ -51,6 +51,9 @@ nav a{flex:none}
 .lngs a,.lngs b{padding:5px 8px;text-decoration:none;font-weight:400;min-height:32px;display:inline-flex;align-items:center}
 .lngs b{background:var(--bg);color:var(--ink)}
 .lngs a:hover{background:var(--red);color:#fff}
+.lngs .soon{position:relative;padding:5px 8px;min-height:32px;border:0;background:none;color:inherit;opacity:.45;font:inherit;cursor:help}
+.lngs .soon .tip{display:none;position:absolute;right:0;top:100%;z-index:30;white-space:nowrap;background:var(--ink);color:var(--bg);font-family:"Special Elite",monospace;font-size:13px;padding:6px 9px;text-decoration:none}
+.lngs .soon:hover,.lngs .soon:focus{opacity:1}.lngs .soon:hover .tip,.lngs .soon:focus .tip{display:block}
 @media(max-width:720px){header .w{padding-block:6px;gap:4px 12px}nav{width:100%;order:2;justify-content:space-between;gap:0;padding:0 0 2px}nav a{font-size:13px;padding:8px 5px}.lngs{order:1}}
 @media(max-width:350px){nav a{font-size:12px;padding:8px 2px}}
 </style>
@@ -260,7 +263,7 @@ footer a{color:inherit;text-decoration-color:var(--red);text-decoration-thicknes
 <header><div class="w">
   <a class="logo" href="../index.html">Ivan Medesi</a>
   <nav><a href="../index.html#books">Books</a><a href="../index.html#about">About</a><a href="../index.html#news">News</a><a href="../index.html#articles">Articles</a><a href="../index.html#support">Support</a></nav>
-  <div class="lngs" aria-label="Language"><b aria-current="page">EN</b><a href="../sk/jedenie/index.html" hreflang="sk" lang="sk" title="Slovenská verzia">SK</a><a href="../sr/jedenie/index.html" hreflang="sr" lang="sr" title="Srpska verzija">SR</a></div>
+  <div class="lngs" aria-label="Language"><b aria-current="page">EN</b><a href="../sk/jedenie/index.html" hreflang="sk" lang="sk" title="Slovenská verzia">SK</a><a href="../sr/jedenie/index.html" hreflang="sr" lang="sr" title="Srpska verzija">SR</a><button type="button" class="soon" aria-label="RSN: Rusyn version in preparation">RSN<span class="tip" aria-hidden="true">Rusyn version in preparation</span></button></div>
 </div></header>
 <main>
 <section class="bp"><div class="w">

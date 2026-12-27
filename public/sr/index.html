@@ -56,13 +56,16 @@ nav a{flex:none}
 .lngs a,.lngs b{padding:5px 8px;text-decoration:none;font-weight:400;min-height:32px;display:inline-flex;align-items:center}
 .lngs b{background:var(--bg);color:var(--ink)}
 .lngs a:hover{background:var(--red);color:#fff}
+.lngs .soon{position:relative;padding:5px 8px;min-height:32px;border:0;background:none;color:inherit;opacity:.45;font:inherit;cursor:help}
+.lngs .soon .tip{display:none;position:absolute;right:0;top:100%;z-index:30;white-space:nowrap;background:var(--ink);color:var(--bg);font-family:"Special Elite",monospace;font-size:13px;padding:6px 9px;text-decoration:none}
+.lngs .soon:hover,.lngs .soon:focus{opacity:1}.lngs .soon:hover .tip,.lngs .soon:focus .tip{display:block}
 @media(max-width:720px){header .w{padding-block:6px;gap:4px 12px}nav{width:100%;order:2;justify-content:space-between;gap:0;padding:0 0 2px}nav a{font-size:13px;padding:8px 5px}.lngs{order:1}}
 @media(max-width:350px){nav a{font-size:12px;padding:8px 2px}}
 </style>
 <header><div class="w">
   <a class="logo" href="#">Ivan Medesi</a>
   <nav><a href="#books">Knjige</a><a href="#about">O autoru</a><a href="#news">Vesti</a><a href="#articles">Članci</a><a href="#support">Podrška</a></nav>
-  <div class="lngs" aria-label="Language"><a href="../index.html" hreflang="en" lang="en" title="English version">EN</a><a href="../sk/index.html" hreflang="sk" lang="sk" title="Slovenská verzia">SK</a><b aria-current="page">SR</b></div>
+  <div class="lngs" aria-label="Language"><a href="../index.html" hreflang="en" lang="en" title="English version">EN</a><a href="../sk/index.html" hreflang="sk" lang="sk" title="Slovenská verzia">SK</a><b aria-current="page">SR</b><button type="button" class="soon" aria-label="RSN: Rusinska verzija je u pripremi">RSN<span class="tip" aria-hidden="true">Rusinska verzija je u pripremi</span></button></div>
 </div></header>
 
 <style>
@@ -349,7 +352,7 @@ a.prize:hover{text-decoration:underline}
 </style>
 <section id="news"><div class="w">
   <div class="sh"><h2>Vesti</h2><span class="hl">toplo, pravo iz fotokopira</span></div>
-  <div class="news" id="newslist"><article class="scrap"><time>11. 12. 2026.</time><h3>Uskoro nova knjiga: Paralizovanja</h3><p>Stiže nova knjiga od četiri priče: „Konjecni krik paralizi“, „Pohrisni vitri“, „Akumulatorski son“ i „Hanjba“. Izlazi uskoro.</p></article></div>
+  <div class="news" id="newslist"><article class="scrap"><time>27. 12. 2026.</time><h3>Rusinska verzija sajta je u pripremi</h3><p>Stiže rusinska verzija ovog sajta. Kad bude gotova, naći ćete je pod RSN u izboru jezika.</p></article><article class="scrap"><time>11. 12. 2026.</time><h3>Uskoro nova knjiga: Paralizovanja</h3><p>Stiže nova knjiga od četiri priče: „Konjecni krik paralizi“, „Pohrisni vitri“, „Akumulatorski son“ i „Hanjba“. Izlazi uskoro.</p></article></div>
 </div></section>
 
 <style>
@@ -433,7 +436,7 @@ a.prize:hover{text-decoration:underline}
 <section class="sup" id="support"><div class="w">
   <div>
     <div class="sh"><h2>Podrška</h2></div>
-    <p>Bez etikete, bez velike izdavačke mašinerije. Pisanje na rusinskom traži vreme, tiraži su mali, a honorar mi je najčešće nula. Ako ti se knjige sviđaju, možeš da pomogneš, i sve ide u pisanje sledeće.</p>
+    <p>Bez izdavačke kuće, bez ugovora, bez velike izdavačke mašinerije. Pisanje na rusinskom traži vreme, tiraži su mali, a honorar mi je najčešće nula. Ako ti se knjige sviđaju, možeš da pomogneš, i sve ide u pisanje sledeće.</p>
     <p class="mail">Pitanja, čitanja, knjige sa posvetom? Piši mi: <a href="mailto:imedjesi@gmail.com">imedjesi@gmail.com</a></p>
     <span class="hl">hvala, stvarno ♥</span>
   </div>
@@ -550,7 +553,8 @@ document.getElementById('mug').innerHTML=`<div class="ph">${PHOTO?`<img src="${e
 
 /* NEWS */
 const news=[
- ['11. 12. 2026.','Uskoro nova knjiga: Paralizovanja','Stiže nova knjiga od četiri priče: „Konjecni krik paralizi“, „Pohrisni vitri“, „Akumulatorski son“ i „Hanjba“. Izlazi uskoro.']
+ ['27. 12. 2026.','Rusinska verzija sajta je u pripremi','Stiže rusinska verzija ovog sajta. Kad bude gotova, naći ćete je pod RSN u izboru jezika.'],
+  ['11. 12. 2026.','Uskoro nova knjiga: Paralizovanja','Stiže nova knjiga od četiri priče: „Konjecni krik paralizi“, „Pohrisni vitri“, „Akumulatorski son“ i „Hanjba“. Izlazi uskoro.']
 ];
 window.__SITE.news=news;
 document.getElementById('newslist').innerHTML=news.map(([d,h,p])=>`<article class="scrap"><time>${esc(d)}</time><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
@@ -574,7 +578,7 @@ if(document.getElementById('eqr')){const box=document.getElementById('eqr'),note
  ib.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Kopirano ✓'}catch{b.textContent='Označi i kopiraj'}setTimeout(()=>b.textContent='Kopiraj',1800)});}
 const tog=(bid,pid,lab)=>document.getElementById(bid).addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById(pid),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=lab+(o?' ▴':' ▾')});
 if(document.getElementById('eub'))tog('eub','eup','SEPA · IBAN');
-const PATS=['*tap tap* Hvala, a sad proveri da li si isključio šporet…','Tapšanje primljeno. Ivan se uspravio i napisao još jedan red.','*tap tap* Sledeća knjiga je za stranu bliže, ako ne i dublje'];
+const PATS=['*tap tap* Hvala, a sad proveri da li si isključio šporet…','Tapšanje primljeno.','*tap tap*'];
 {const b=document.getElementById('pat'),m=document.getElementById('patmsg');let i=Math.floor(Math.random()*PATS.length);b.addEventListener('click',()=>{i=(i+1)%PATS.length;m.textContent=PATS[i];b.classList.remove('go');void b.offsetWidth;b.classList.add('go')})}
 document.getElementById('rsb').addEventListener('click',e=>{const b=e.currentTarget,p=document.getElementById('rsp'),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'IPS QR ▴':'IPS QR ▾'});
 
